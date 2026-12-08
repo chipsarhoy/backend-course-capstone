@@ -25,6 +25,9 @@ def attraction_add(auth_info):
 def get_attractions_by_land(land_id):
     attractions = db.session.query(Attractions).filter(Attractions.land_id == land_id).all()
 
+    if not attractions:
+        return jsonify({"message": "land does not exist"}), 404
+
     return jsonify({"message": "attractions found", "results": attractions_by_land_schema.dump(attractions)}), 200
 
 @authenticate

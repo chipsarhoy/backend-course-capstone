@@ -9,6 +9,11 @@ from util.reflection import populate_object
 def user_add():
     post_data = request.form if request.form else request.json
 
+    check = db.session.query(Users).filter(Users.email == post_data.get("email")).first()
+
+    if check:
+        return jsonify({"message": "user with this email already exists"}), 400
+
     new_user = Users.new_user_obj()
 
     populate_object(new_user, post_data)
